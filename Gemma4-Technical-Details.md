@@ -6,7 +6,7 @@
 
 本文回顾社区围绕 Gemma4 开展的适配工作，主要是在 **vLLM / vLLM-Ascend + msModelSlim** 这套技术栈上，把 Gemma4 在昇腾上的推理和量化链路跑通。
 
-> 状态核对日期：2026-09-27。本文是工程回顾，具体部署条件以 [Gemma4 部署文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/Gemma4.md)、对应 PR 和模型量化配置为准。不同硬件、模型、量化格式与投机解码能力不能任意组合；PR 合入也不等于所有组合均完成验证。
+> 状态核对日期：2026-09-27。本文是工程回顾，具体部署条件以 [Gemma4 部署文档](https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Gemma4.html)、对应 PR 和模型量化配置为准。不同硬件、模型、量化格式与投机解码能力不能任意组合；PR 合入也不等于所有组合均完成验证。
 
 ### Gemma4 是什么
 
@@ -281,6 +281,6 @@ Multimodal + MoE MXFP4 Runtime
 - **MTP**：[#13045](https://github.com/vllm-project/vllm-ascend/pull/13045) 提供 31B Target/Assistant 的测试记录；接受率、吞吐和延迟依赖提示集及并发条件，不应推广成统一加速比。
 - **多模态初始化**：[#15806](https://github.com/vllm-project/vllm-ascend/pull/15806) 报告服务及 MMMU-Pro 验证，修复的是 `_enable_mm_lora` 初始化缺失，并非新增多模态 LoRA 支持。
 
-部署请参照 [Gemma4 教程](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/Gemma4.md) 与 [支持模型矩阵](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/support_matrix/supported_models.md)。复现时记录 NPU 型号、CANN / torch_npu / vLLM / vLLM-Ascend 版本、检查点及量化配置、TP/EP、执行模式、输入输出长度和评测参数。
+部署请参照 [Gemma4 教程](https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Gemma4.html) 与 [支持模型矩阵](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/support_matrix/supported_models.md)。复现时记录 NPU 型号、CANN / torch_npu / vLLM / vLLM-Ascend 版本、检查点及量化配置、TP/EP、执行模式、输入输出长度和评测参数。
 
 本文归纳的是多个贡献者在 vLLM、vLLM-Ascend 和 msModelSlim 中的协作成果；作者与协作者以各 PR/MR 记录为准。

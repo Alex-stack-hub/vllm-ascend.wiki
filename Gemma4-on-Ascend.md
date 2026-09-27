@@ -2,7 +2,7 @@
 
 ## 项目背景
 
-围绕 **vLLM / vLLM-Ascend + msModelSlim**，逐步完善 Gemma4 Dense、MoE 和多模态模型在昇腾上的推理与量化支持，覆盖 Attention、ACLGraph、KV Sharing、W8A8 / MXFP4 和投机解码。模型结构、适配难点及验证范围见 [技术背景与适配细节](Gemma4-Technical-Details)，部署方式见 [Gemma4 部署教程](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/Gemma4.md)。
+围绕 **vLLM / vLLM-Ascend + msModelSlim**，逐步完善 Gemma4 Dense、MoE 和多模态模型在昇腾上的推理与量化支持，覆盖 Attention、ACLGraph、KV Sharing、W8A8 / MXFP4 和投机解码。模型结构、适配难点及验证范围见 [技术背景与适配细节](Gemma4-Technical-Details)，部署方式见 [Gemma4 部署教程](https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Gemma4.html)。
 
 ## vLLM-Ascend PR
 
@@ -27,15 +27,14 @@
 | [#15806 Initialize _enable_mm_lora for Gemma4 multimodal](https://github.com/vllm-project/vllm-ascend/pull/15806)（merged） | 多模态修复 | 初始化 Ascend 多模态实现中的 _enable_mm_lora。 | 修复 MMMU-Pro 等场景的属性缺失错误。 |
 | [#16110 Fix Gemma4 MoE W4A4 MXFP4 loading with TP1, TP2, and TP4](https://github.com/vllm-project/vllm-ascend/pull/16110)（merged） | 量化加载 | 修复 MXFP4 Logical dtype、奇数 Scale Group 和不均匀 TP 分片。 | 补齐多 TP 加载兼容；真机验证范围见详情页。 |
 
-## msModelSlim PR / MR
+## msModelSlim PR / MR 与更新
 
 接入 Gemma4 MoE 与 Dense 的 W8A8 量化流程，并完善 MXFP8/MXFP4 混合量化最佳实践，衔接 vLLM-Ascend 推理端。
 
-| PR / MR | 分类 | 主要改动 | 结果与范围 |
+| PR / MR / 更新 | 分类 | 主要改动 | 结果与范围 |
 | --- | --- | --- | --- |
 | [!676 Gemma4 MoE W8A8](https://gitcode.com/Ascend/msmodelslim/merge_requests/676)（merged） | MoE 量化 | 接入 MoE Adapter、敏感层分析前向和 W8A8 最佳实践。 | 支持 26B-A4B W8A8 量化。 |
 | [!718 Gemma4 Dense W8A8](https://gitcode.com/Ascend/msmodelslim/merge_requests/718)（状态待核实） | Dense 量化 | Gemma4 31B Dense W8A8 相关适配。 | 官方公告确认量化能力；MR 正文及合入状态尚未直接核实。 |
-
-相关更新：[2026-09-02 MXFP8/MXFP4 混合量化最佳实践](https://gitcode.com/Ascend/msmodelslim/tree/master)，覆盖 31B Dense 与 26B-A4B MoE；这是官方更新记录，不单独作为 PR 列入表格。
+| [2026-09-02 MXFP8/MXFP4 混合量化最佳实践](https://gitcode.com/Ascend/msmodelslim/tree/master) | 混合量化 | 完善 31B Dense 与 26B-A4B MoE 的 MXFP8/MXFP4 混合量化最佳实践。 | 官方更新记录，扩展低比特量化方案。 |
 
 状态核对日期：2026-09-27。详细改动、证据来源及各项验证条件见 [技术背景与适配细节](Gemma4-Technical-Details)。
