@@ -36,5 +36,3 @@
 | [!676 Gemma4 MoE W8A8](https://gitcode.com/Ascend/msmodelslim/merge_requests/676)（merged） | MoE 量化 | 接入 MoE Adapter、敏感层分析前向和 W8A8 最佳实践。 | 支持 26B-A4B W8A8 量化。 |
 | [!718 Gemma4 Dense W8A8](https://gitcode.com/Ascend/msmodelslim/merge_requests/718)（状态待核实） | Dense 量化 | Gemma4 31B Dense W8A8 相关适配。 | 官方公告确认量化能力；MR 正文及合入状态尚未直接核实。 |
 | [2026-09-02 MXFP8/MXFP4 混合量化最佳实践](https://gitcode.com/Ascend/msmodelslim/tree/master) | 混合量化 | 完善 31B Dense 与 26B-A4B MoE 的 MXFP8/MXFP4 混合量化最佳实践。 | 官方更新记录，扩展低比特量化方案。 |
-
-状态核对日期：2026-09-27。详细改动、证据来源及各项验证条件见 [技术背景与适配细节](Gemma4-Technical-Details)。
