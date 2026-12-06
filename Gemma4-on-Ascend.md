@@ -6,7 +6,7 @@
 
 主要工作包括混合 Attention、Large-Head Fallback、ACLGraph、Model Runner V2、KV Sharing、KV Cache 内存管理、W8A8 / MXFP8 / MXFP4 量化、MTP / EAGLE3 投机解码，以及 Attention 算子融合和 MoE 执行优化。
 
-模型结构、适配难点及验证范围见 [技术背景与适配细节](Gemma4-Technical-Details)，部署方式见 [Gemma4 部署教程](https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Gemma4.html)。
+部署方式见 [Gemma4 部署教程](https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Gemma4.html)。
 
 相关社区任务：[Gemma4 模型适配及 W8A8 量化 RFC #9750](https://github.com/vllm-project/vllm-ascend/issues/9750)、[Gemma4 E2B/E4B 多模态适配任务 #10663](https://github.com/vllm-project/vllm-ascend/issues/10663)。
 
